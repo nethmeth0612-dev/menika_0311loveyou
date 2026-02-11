@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Valentine Surprise 💖</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            text-align: center;
+            background: #000;
+        }
+
+        /* ===== BACKGROUND VIDEO ===== */
+        #bgVideo {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            z-index: -3;
+        }
+
+        /* Overlay */
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            z-index: -2;
+        }
+
+        /* ===== LOGIN CONTAINER ===== */
+        #loginBox {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            width: min(90vw, 320px);
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            padding: 30px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+            .login-card h2 {
+                margin-top: 0;
+            }
+
+            .login-card input {
+                width: 100%;
+                padding: 14px;
+                margin-top: 15px;
+                border-radius: 15px;
+                border: none;
+                outline: none;
+                font-size: 1em;
+                text-align: center;
+            }
+
+            .login-card button {
+                width: 100%;
+                margin-top: 18px;
+                padding: 14px;
+                border-radius: 18px;
+                border: none;
+                background: linear-gradient(135deg, #ff4d6d, #ff758c);
+                color: white;
+                font-size: 1em;
+                cursor: pointer;
+            }
+
+        /* ===== ZOOM TEXT ===== */
+        #valText {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: clamp(1.8em, 6vw, 3em);
+            opacity: 0;
+            display: none;
+            animation: zoomInOut 10s ease forwards;
+            z-index: 2;
+        }
+
+        @keyframes zoomInOut {
+            0% {
+                transform: translate(-50%,-50%) scale(0);
+                opacity: 0;
+            }
+
+            30% {
+                transform: translate(-50%,-50%) scale(1);
+                opacity: 1;
+            }
+
+            70% {
+                transform: translate(-50%,-50%) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-50%,-50%) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* ===== HEARTS ===== */
+        .heart {
+            position: fixed;
+            top: -10px;
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BACKGROUND VIDEO (LOOP ENABLED) -->
+    <video id="bgVideo" muted loop playsinline>
+        <source src="viruse.mp4" type="video/mp4">
+    </video>
+
+    <div id="overlay"></div>
+
+    <!-- MUSIC -->
+    <audio id="music" loop>
+        <source src="love.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- LOGIN -->
+    <div id="loginBox">
+        <div class="login-card">
+            <h2>🔒 Secret Password</h2>
+            <p>Only for you 💕</p>
+            <p>You know this password</p>
+            <input type="password" id="password" placeholder="Enter password">
+            <button onclick="login()">Open 💖</button>
+        </div>
+    </div>
+
+    <!-- ZOOM TEXT -->
+    <div id="valText"><h1>Happy Valentine’s Day Neth💝</h1></div>
+
+    <script>
+        const correctPassword = "0701#";
+        let heartInterval;
+
+        function login() {
+            const pass = document.getElementById("password").value;
+
+            if (pass === correctPassword) {
+
+                // Hide login
+                document.getElementById("loginBox").style.display = "none";
+
+                // Show background video + overlay
+                const video = document.getElementById("bgVideo");
+                video.style.display = "block";
+                document.getElementById("overlay").style.display = "block";
+                video.play(); // ▶️ LOOP VIDEO
+
+                // Play music
+                document.getElementById("music").play();
+
+                // Hearts rain
+                heartInterval = setInterval(createHeart, 120);
+
+                // Zoom text once
+                const text = document.getElementById("valText");
+                text.style.display = "block";
+
+            } else {
+                alert("Wrong password 😢");
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 8000);
+        }
+    </script>
+
+</body>
+</html>
